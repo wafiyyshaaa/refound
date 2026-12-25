@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | REFOUND</title>
+    <link href="../css/output.css" rel="stylesheet">
+  <script src="../js/guard.js"></script>
+</head>
+
+<body class="bg-background text-dark">
+
+    <!-- NAVBAR -->
+    <header class="bg-white border-b border-gray-100 sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-5 lg:px-8">
+
+            <div class="h-20 flex items-center justify-between gap-5">
+
+                <!-- LOGO -->
+                <a href="../index.html" class="text-2xl font-extrabold tracking-tight shrink-0">
+                    <span class="text-primary">RE</span>FOUND<span class="text-secondary">.</span>
+                </a>
+
+                <!-- MENU -->
+                <div class="hidden lg:flex items-center gap-7 text-sm font-medium">
+                    <a href="dashboard.html" class="text-primary font-bold">
+                        Dashboard
+                    </a>
+                    <a href="lost-items.html" class="text-gray-500 hover:text-primary">
+                        Lost Items
+                    </a>
+                    <a href="found-items.html" class="text-gray-500 hover:text-primary">
+                        Found Items
+                    </a>
+                    <a href="report-item.html" class="text-gray-500 hover:text-primary">
+                        Report Item
+                    </a>
+                    <a href="my-reports.html" class="text-gray-500 hover:text-primary">
+                        My Reports
+                    </a>
+                </div>
+
+                <!-- PROFILE -->
+                <div class="flex items-center gap-3 shrink-0">
+
+                    <a data-auth href="claim-history.html"
+                       class="hidden sm:block text-sm text-gray-500 hover:text-primary">
+                        Claims
+                    </a>
+
+                    <div data-auth class="w-10 h-10 rounded-full bg-purple-100 text-primary flex items-center justify-center font-bold">
+                        U
+                    </div>
+
+                    <div data-auth class="hidden sm:block">
+                        <p class="text-sm font-semibold">User Name</p>
+                        <p class="text-xs text-gray-400">Student</p>
+                    </div>
+
+                    <a id="account" href="login.html"
+                       class="block text-sm text-red-500 font-semibold ml-2">
+                        Logout
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- MOBILE NAVIGATION -->
+            <div class="lg:hidden flex gap-5 overflow-x-auto pb-4 text-sm whitespace-nowrap">
+                <a href="dashboard.html" class="text-primary font-bold">Dashboard</a>
+                <a href="lost-items.html" class="text-gray-500">Lost Items</a>
+                <a href="found-items.html" class="text-gray-500">Found Items</a>
+                <a href="report-item.html" class="text-gray-500">Report Item</a>
+                <a href="my-reports.html" class="text-gray-500">My Reports</a>
+            </div>
+
+        </nav>
+    </header>
+
+
+    <main class="max-w-7xl mx-auto px-5 lg:px-8 py-10">
+
+        <!-- WELCOME SECTION -->
+        <section class="flex flex-col md:flex-row justify-between md:items-center gap-6 mb-9">
+
+            <div>
+                <p class="text-sm text-gray-400">
+                    User Dashboard
+                </p>
+
+                <h1 class="text-3xl md:text-4xl font-extrabold mt-2">
+                    Welcome<span data-auth> back, User</span>!
+                </h1>
+
+                <p class="text-gray-500 mt-3">
+                    Find your lost belongings and help others reconnect with theirs.
+                </p>
+            </div>
+
+            <a href="report-item.html"
+               class="inline-flex items-center justify-center gap-2 bg-primary text-white px-6 py-3.5 rounded-xl font-semibold hover:bg-purple-800 transition shadow-lg shadow-purple-100">
+                <span class="text-xl">+</span>
+                Report New Item
+            </a>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-9">
+
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-gray-100 shadow-sm">
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-gray-500">Total Reports</span>
+                    <span class="w-10 h-10 bg-purple-100 text-primary rounded-xl flex items-center justify-center">▤</span>
+                </div>
+                <h2 class="text-3xl font-extrabold mt-5">128</h2>
+                <p class="text-xs text-gray-400 mt-2">All reported items</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-gray-100 shadow-sm">
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-gray-500">Lost Items</span>
+                    <span class="w-10 h-10 bg-red-50 text-red-500 rounded-xl flex items-center justify-center">⌕</span>
+                </div>
+                <h2 class="text-3xl font-extrabold mt-5">48</h2>
+                <p class="text-xs text-gray-400 mt-2">Items reported lost</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-gray-100 shadow-sm">
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-gray-500">Found Items</span>
+                    <span class="w-10 h-10 bg-green-50 text-green-600 rounded-xl flex items-center justify-center">◇</span>
+                </div>
+                <h2 class="text-3xl font-extrabold mt-5">52</h2>
+                <p class="text-xs text-gray-400 mt-2">Items reported found</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 md:p-6 border border-gray-100 shadow-sm">
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-gray-500">Returned Items</span>
+                    <span class="w-10 h-10 bg-yellow-50 text-yellow-600 rounded-xl flex items-center justify-center">✓</span>
+                </div>
+                <h2 class="text-3xl font-extrabold mt-5">28</h2>
+                <p class="text-xs text-gray-400 mt-2">Successfully returned</p>
+            </div>
+
+        </section>
+
+
+        <!-- FEATURE BANNER -->
+        <section class="bg-dark rounded-3xl p-7 md:p-10 mb-9 relative overflow-hidden">
+
+            <div class="relative z-10 max-w-xl">
+
+                <span class="inline-block bg-white/10 text-yellow-300 px-4 py-2 rounded-full text-xs font-semibold">
+                    REFOUND COMMUNITY
+                </span>
+
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white mt-5 leading-snug">
+                    Every Lost Item Deserves to Find Its Way Home.
+                </h2>
+
+                <p class="text-purple-200 text-sm mt-4 leading-relaxed">
+                    Help someone find their belongings. Report an item you found
+                    and become part of a more caring campus community.
+                </p>
+
+                <a href="report-item.html"
+                   class="inline-block bg-secondary text-dark font-bold px-6 py-3 rounded-xl mt-6 hover:bg-yellow-300 transition">
+                    Report an Item →
+                </a>
+
+            </div>
+
+            <div class="absolute -right-10 -bottom-20 w-72 h-72 bg-purple-500/20 rounded-full"></div>
+            <div class="absolute right-20 -top-24 w-52 h-52 bg-yellow-400/10 rounded-full"></div>
+
+        </section>
+
+
+        <!-- RECENT ITEMS -->
+        <section class="mb-10">
+
+            <div class="flex flex-wrap justify-between items-end gap-4 mb-6">
+                <div>
+                    <p class="text-xs font-bold text-primary tracking-widest">
+                        EXPLORE ITEMS
+                    </p>
+                    <h2 class="text-2xl font-extrabold mt-2">
+                        Recently Reported Items
+                    </h2>
+                    <p class="text-sm text-gray-400 mt-2">
+                        Discover the latest lost and found belongings.
+                    </p>
+                </div>
+
+                <a href="found-items.html"
+                   class="text-sm font-semibold text-primary hover:underline">
+                    View All Items →
+                </a>
+            </div>
+
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+
+                <!-- ITEM 1 -->
+                <article class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition">
+                    <div class="h-40 bg-gray-100 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
+                             alt="Black Backpack"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full font-semibold">Found</span>
+                        <h3 class="font-bold mt-3">Black Backpack</h3>
+                        <p class="text-xs text-gray-400 mt-2">Library Area</p>
+                    </div>
+                </article>
+
+                <!-- ITEM 2 -->
+                <article class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition">
+                    <div class="h-40 bg-gray-100 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"
+                             alt="Smartphone"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs bg-red-100 text-red-600 px-3 py-1 rounded-full font-semibold">Lost</span>
+                        <h3 class="font-bold mt-3">Smartphone</h3>
+                        <p class="text-xs text-gray-400 mt-2">Parking Area</p>
+                    </div>
+                </article>
+
+                <!-- ITEM 3 -->
+                <article class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition">
+                    <div class="h-40 bg-gray-100 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+                             alt="Headphones"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full font-semibold">Found</span>
+                        <h3 class="font-bold mt-3">Headphones</h3>
+                        <p class="text-xs text-gray-400 mt-2">Campus Hall</p>
+                    </div>
+                </article>
+
+                <!-- ITEM 4 -->
+                <article class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition">
+                    <div class="h-40 bg-gray-100 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=500"
+                             alt="Notebook"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs bg-red-100 text-red-600 px-3 py-1 rounded-full font-semibold">Lost</span>
+                        <h3 class="font-bold mt-3">Notebook</h3>
+                        <p class="text-xs text-gray-400 mt-2">Classroom 204</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- RECENT REPORTS -->
+        <section data-auth class="bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden">
+
+            <div class="p-6 flex flex-wrap justify-between items-center gap-3">
+                <div>
+                    <h2 class="text-xl font-bold">My Recent Reports</h2>
+                    <p class="text-sm text-gray-400 mt-1">
+                        Track the status of your submitted reports.
+                    </p>
+                </div>
+
+                <a href="my-reports.html"
+                   class="text-sm font-semibold text-primary hover:underline">
+                    View All →
+                </a>
+            </div>
+
+            <div class="overflow-x-auto">
+
+                <table class="w-full text-sm text-left min-w-[650px]">
+
+                    <thead class="bg-gray-50 text-gray-400 text-xs uppercase">
+                        <tr>
+                            <th class="px-6 py-4">Item Name</th>
+                            <th class="px-6 py-4">Category</th>
+                            <th class="px-6 py-4">Date</th>
+                            <th class="px-6 py-4">Location</th>
+                            <th class="px-6 py-4">Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="divide-y divide-gray-100">
+
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-5 font-semibold">Black Backpack</td>
+                            <td class="px-6 py-5 text-gray-500">Bag</td>
+                            <td class="px-6 py-5 text-gray-500">24 Dec 2026</td>
+                            <td class="px-6 py-5 text-gray-500">Library</td>
+                            <td class="px-6 py-5">
+                                <span class="bg-green-100 text-green-700 px-3 py-1.5 rounded-full text-xs font-semibold">Approved</span>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-5 font-semibold">Smartphone</td>
+                            <td class="px-6 py-5 text-gray-500">Electronics</td>
+                            <td class="px-6 py-5 text-gray-500">23 Dec 2026</td>
+                            <td class="px-6 py-5 text-gray-500">Parking Area</td>
+                            <td class="px-6 py-5">
+                                <span class="bg-yellow-100 text-yellow-700 px-3 py-1.5 rounded-full text-xs font-semibold">Pending</span>
+                            </td>
+                        </tr>
+
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-6 py-5 font-semibold">Notebook</td>
+                            <td class="px-6 py-5 text-gray-500">Stationery</td>
+                            <td class="px-6 py-5 text-gray-500">22 Dec 2026</td>
+                            <td class="px-6 py-5 text-gray-500">Classroom 204</td>
+                            <td class="px-6 py-5">
+                                <span class="bg-red-100 text-red-600 px-3 py-1.5 rounded-full text-xs font-semibold">Rejected</span>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="border-t border-gray-100 bg-white mt-12">
+        <div class="max-w-7xl mx-auto px-5 lg:px-8 py-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-gray-400">
+            <p>© 2026 REFOUND. All rights reserved.</p>
+            <p>Campus Lost & Found Platform</p>
+        </div>
+    </footer>
+
+</body>
+</html>

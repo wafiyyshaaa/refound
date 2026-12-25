@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporkan barang | REFOUND</title>
+  <link href="../css/output.css" rel="stylesheet">
+  <script src="../js/guard.js"></script>
+</head>
+<body class="bg-background text-dark p-5">
+  <main class="max-w-xl mx-auto bg-white rounded-2xl border border-gray-100 p-6">
+    <a href="dashboard.html" class="text-sm text-primary">Kembali</a>
+    <h1 id="title" class="text-2xl font-extrabold mt-3">Laporkan barang</h1>
+    <form id="form"><label class="block text-sm font-semibold mt-4">Jenis laporan<select name="type" id="type" required class="w-full mt-1 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm"><option value="lost">Barang hilang</option><option value="found">Barang temuan</option></select></label><label class="block text-sm font-semibold mt-4">Nama barang<input name="name" type="text" required class="w-full mt-1 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm"></label><label class="block text-sm font-semibold mt-4">Kategori<select name="category" id="category" required class="w-full mt-1 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm"><option value="">Pilih kategori</option><option value="Elektronik">Elektronik</option><option value="Tas &amp; Dompet">Tas &amp; Dompet</option><option value="Aksesoris">Aksesoris</option><option value="Dokumen">Dokumen</option><option value="Lainnya">Lainnya</option></select></label><label class="block text-sm font-semibold mt-4">Lokasi<input name="location" type="text" required class="w-full mt-1 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm"></label><label class="block text-sm font-semibold mt-4">Tanggal<input name="date" type="date" required class="w-full mt-1 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm"></label><label class="block text-sm font-semibold mt-4">Jam<input name="time" type="time" required class="w-full mt-1 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm"></label><label class="block text-sm font-semibold mt-4">Nomor HP<input name="phone" type="tel" required pattern="[0-9+ ]{9,16}" class="w-full mt-1 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm"></label><label class="block text-sm font-semibold mt-4">Deskripsi barang<textarea name="description" rows="4" required minlength="10" class="w-full mt-1 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm"></textarea></label><label class="block text-sm font-semibold mt-4">Foto (JPG/PNG, maks. 5 MB)<input name="image" type="file" accept="image/jpeg,image/png" class="w-full mt-1 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm"></label>
+      <p id="message" role="status" class="text-sm font-semibold text-primary mt-4"></p>
+      <button class="w-full mt-3 bg-primary text-white font-semibold rounded-xl py-3">Kirim laporan</button>
+    </form>
+  </main>
+  <script src="../js/form.js"></script>
+</body>
+</html>
