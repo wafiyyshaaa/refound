@@ -1,21 +1,300 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin | REFOUND</title>
-  <link href="../css/output.css" rel="stylesheet">
-  <script src="../js/guard.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | REFOUND</title>
+    <link href="../css/output.css" rel="stylesheet">
+    <script src="../js/guard.js"></script>
+    <style>
+        .page-panel {
+    display: none;
+}
+
+.page-panel.active {
+    display: block;
+}
+
+.admin-menu {
+    display: block;
+    padding: 12px 16px;
+    border-radius: 12px;
+    color: #f3e8ff;
+    transition: 0.2s;
+}
+
+.admin-menu:hover {
+    background: #4c1d95;
+}
+
+.admin-menu.active {
+    background: #7e22ce;
+    color: white;
+    font-weight: 600;
+}
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    width: 260px;
+    min-height: 100vh;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+}
+
+.admin-main {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
+
+@media (max-width: 768px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .admin-sidebar {
+        width: 100%;
+        min-height: auto;
+        position: static;
+    }
+}
+</style>
 </head>
+
 <body class="bg-background text-dark">
-  <main class="max-w-4xl mx-auto px-5 py-10">
-    <a href="dashboard.html">← Dashboard</a>
-    <h1 class="text-3xl font-extrabold mt-4">Admin</h1>
-    <p id="summary"></p>
-    <h2 class="text-xl font-bold mt-8">Laporan</h2><ul id="items"></ul>
-    <h2 class="text-xl font-bold mt-8">Klaim</h2><ul id="claims"></ul>
-    <h2 class="text-xl font-bold mt-8">Pengguna</h2><ul id="users"></ul>
-  </main>
-  <script src="../js/admin.js"></script>
+
+<div class="admin-layout">
+
+    <aside class="admin-sidebar bg-dark text-white p-6">
+
+        <a href="../index.html" class="text-2xl font-extrabold tracking-tight">
+            <span class="text-purple-400">RE</span>FOUND<span class="text-yellow-400">.</span>
+        </a>
+
+        <p class="text-xs text-purple-300 mt-2 mb-8 tracking-widest">
+            ADMIN PANEL
+        </p>
+
+        <nav class="space-y-2 mt-8">
+
+    <a href="#dashboard" data-page="dashboard"
+    class="admin-menu active">
+        ▦ Dashboard
+    </a>
+
+    <a href="#reports" data-page="reports"
+    class="admin-menu">
+        ◈ Manage Reports
+    </a>
+
+    <a href="#claim-section" data-page="claim-section"
+    class="admin-menu">
+        ◇ Manage Claims
+    </a>
+
+    <a href="#user-section" data-page="user-section"
+    class="admin-menu">
+        ♙ Manage Users
+    </a>
+
+</nav>
+
+        <div class="border-t border-purple-800 mt-10 pt-6">
+            <a href="dashboard.html"
+            class="block px-4 py-3 rounded-xl text-purple-200 hover:bg-purple-800">
+                ← Back to Website
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <!-- HALAMAN DASHBOARD-->
+        <section id="dashboard" class="page-panel active">
+                
+                <!-- HEADER -->
+                <header class="flex flex-wrap justify-between items-center gap-4 mb-9">
+
+
+            <div>
+                <p class="text-sm text-purple-600 font-semibold">
+                    REFOUND MANAGEMENT SYSTEM
+                </p>
+
+                <h1 class="text-3xl font-extrabold mt-2">
+                    Admin Dashboard
+                </h1>
+
+                <p class="text-sm text-gray-500 mt-2">
+                    Manage reports, claims, and users in one place.
+                </p>
+            </div>
+
+            <div class="flex items-center gap-3 bg-white border border-gray-100 rounded-xl px-4 py-3 shadow-sm">
+                <div class="w-10 h-10 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
+                    A
+                </div>
+                <div>
+                    <p class="text-sm font-bold">Administrator</p>
+                    <p class="text-xs text-gray-400">Admin Account</p>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- STATISTICS -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                <div class="flex justify-between items-center">
+                    <p class="text-sm text-gray-500 font-medium">Total Reports</p>
+                    <span class="w-11 h-11 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl">
+                        ▤
+                    </span>
+                </div>
+                <h2 id="total-reports" class="text-3xl font-extrabold mt-5">0</h2>
+                <p class="text-xs text-gray-400 mt-2">All reported items</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                <div class="flex justify-between items-center">
+                    <p class="text-sm text-gray-500 font-medium">Total Claims</p>
+                    <span class="w-11 h-11 rounded-xl bg-yellow-100 text-yellow-700 flex items-center justify-center text-xl">
+                        ◇
+                    </span>
+                </div>
+                <h2 id="total-claims" class="text-3xl font-extrabold mt-5">0</h2>
+                <p class="text-xs text-gray-400 mt-2">Item claim requests</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
+                <div class="flex justify-between items-center">
+                    <p class="text-sm text-gray-500 font-medium">Total Users</p>
+                    <span class="w-11 h-11 rounded-xl bg-green-100 text-green-700 flex items-center justify-center text-xl">
+                        ♙
+                    </span>
+                </div>
+                <h2 id="total-users" class="text-3xl font-extrabold mt-5">0</h2>
+                <p class="text-xs text-gray-400 mt-2">Registered accounts</p>
+            </div>
+
+        </section>
+
+
+        <!-- SYSTEM SUMMARY -->
+        <section class="bg-purple-50 border border-purple-100 rounded-2xl p-5 mb-10">
+            <h2 class="font-bold text-purple-900">System Overview</h2>
+            <p id="summary" class="text-sm text-purple-700 mt-2">
+                Loading admin data...
+            </p>
+        </section>
+
+        </section>
+
+        <!-- REPORT MANAGEMENT -->
+        <section id="reports" class="page-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-6 mb-8">
+
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+                <div>
+                    <p class="text-xs text-purple-600 font-bold tracking-widest">
+                        CONTENT MANAGEMENT
+                    </p>
+                    <h2 class="text-xl font-extrabold mt-1">
+                        Manage Reports
+                    </h2>
+                    <p class="text-sm text-gray-400 mt-1">
+                        Review and manage lost and found reports.
+                    </p>
+                </div>
+
+                <span class="text-xs bg-purple-100 text-purple-700 px-3 py-2 rounded-full font-semibold">
+                    Reports
+                </span>
+            </div>
+
+            <ul id="items" class="divide-y divide-gray-100">
+                <li class="text-sm text-gray-400 py-4">Loading reports...</li>
+            </ul>
+
+        </section>
+
+
+        <!-- CLAIM MANAGEMENT -->
+        <section id="claim-section" class="page-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-6 mb-8">
+
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+                <div>
+                    <p class="text-xs text-purple-600 font-bold tracking-widest">
+                        VERIFICATION
+                    </p>
+                    <h2 class="text-xl font-extrabold mt-1">
+                        Manage Claims
+                    </h2>
+                    <p class="text-sm text-gray-400 mt-1">
+                        Verify and manage item claim requests.
+                    </p>
+                </div>
+
+                <span class="text-xs bg-yellow-100 text-yellow-700 px-3 py-2 rounded-full font-semibold">
+                    Claims
+                </span>
+            </div>
+
+            <ul id="claims" class="divide-y divide-gray-100">
+                <li class="text-sm text-gray-400 py-4">Loading claims...</li>
+            </ul>
+
+        </section>
+
+
+        <!-- USER MANAGEMENT -->
+        <section id="user-section" class="page-panel bg-white rounded-2xl border border-gray-100 shadow-sm p-6 mb-8">
+
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-5">
+                <div>
+                    <p class="text-xs text-purple-600 font-bold tracking-widest">
+                        ACCOUNT MANAGEMENT
+                    </p>
+                    <h2 class="text-xl font-extrabold mt-1">
+                        Manage Users
+                    </h2>
+                    <p class="text-sm text-gray-400 mt-1">
+                        View users and manage account roles.
+                    </p>
+                </div>
+
+                <span class="text-xs bg-green-100 text-green-700 px-3 py-2 rounded-full font-semibold">
+                    Users
+                </span>
+            </div>
+
+            <ul id="users" class="divide-y divide-gray-100">
+                <li class="text-sm text-gray-400 py-4">Loading users...</li>
+            </ul>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="text-center text-xs text-gray-400 py-6">
+            © 2026 REFOUND. Admin Management System.
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="../js/admin.js"></script>
+
 </body>
 </html>
