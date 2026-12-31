@@ -13,10 +13,10 @@ function createClaim($db, array $input): void
     $userId = requireLogin();
     $itemId = oid($input['itemId'] ?? '');
     $proof = trim((string) ($input['proofDescription'] ?? ''));
-    if ($proof === '') {
-        respond(422, ['message' => 'Bukti kepemilikan wajib diisi.']);
+    if (strlen($proof) < 10 || strlen($proof) > 1000) {
+        respond(422, ['message' => 'Bukti kepemilikan harus 10-1000 karakter.']);
     }
-    $item = $db->items->findOne(['_id' => $itemId, 'type' => 'found', 'status' => 'Tersedia', 'verificationStatus' => 'approved']);
+    $item = $db->items->findOne(['_id' => $itemId, 'type' => 'found', 'status' => 'Tersedia', 'verificationStatus' => 'approved', 'deletedAt' => null]);
     if (!$item || (string) $item['userId'] === (string) $userId) {
         respond(409, ['message' => 'Barang ini tidak bisa kamu klaim.']);
     }
@@ -56,7 +56,7 @@ function claimRow($db, $claim, bool $admin): array
 function myClaims($db): void
 {
     $rows = [];
-    foreach ($db->claims->find(['userId' => requireLogin()], ['sort' => ['createdAt' => -1]]) as $claim) {
+    foreach ($db->claims->find(['userId' => requireLogin(), 'deletedAt' => null], ['sort' => ['createdAt' => -1]]) as $claim) {
         $rows[] = claimRow($db, $claim, false);
     }
     respond(200, $rows);

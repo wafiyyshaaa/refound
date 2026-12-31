@@ -19,14 +19,16 @@ Autentikasi memakai session PHP dengan cookie HttpOnly dan SameSite=Lax. Passwor
 ## 4. Basis data
 **users:** `_id`, `name`, `email` (unik), `password`, `role` (user/admin), `createdAt`
 
-**items:** `_id`, `userId`, `type` (lost/found), `name`, `category`, `location`, `date`, `time`, `phone`, `description`, `image`, `status` (Dicari/Tersedia/Dikembalikan), `verificationStatus` (pending/approved/rejected), `createdAt`
+**items:** `_id`, `userId`, `type` (lost/found), `name`, `category`, `location`, `date`, `time`, `phone`, `reporterName`, `faculty`, `major`, `semester`, `description`, `image`, `status` (Dicari/Tersedia/Dikembalikan), `verificationStatus` (pending/approved/rejected), `createdAt`
 
 **claims:** `_id`, `itemId`, `userId`, `proofDescription`, `status` (pending/approved/rejected), `adminNote`, `createdAt`
 
 Relasi memakai ObjectId: satu user punya banyak item dan klaim, satu item punya banyak klaim.
 
 ## 5. API
-Semua permintaan memakai `POST` dengan `Content-Type: application/json`.
+Method: `GET` untuk `items`, `my-items`, `my-claims`, `me`, `admin-data`; `PUT` untuk `item-update`; `DELETE` untuk `item-delete` dan hapus oleh admin; `PATCH` untuk `admin-action` lain; sisanya `POST`. Selain `GET` memakai `Content-Type: application/json`.
+
+Penghapusan memakai soft delete (field `deletedAt`).
 
 | action | Akses | Isi permintaan |
 |---|---|---|
@@ -63,8 +65,8 @@ Semua permintaan memakai `POST` dengan `Content-Type: application/json`.
 | Ubah/hapus laporan orang lain | ditolak | belum diuji |
 | MongoDB mati | pesan kesalahan | belum diuji |
 
-## 8. Belum selesai
-- Dashboard masih memakai data contoh.
-- Belum ada tampilan edit laporan dan input catatan admin.
-- Admin belum bisa menonaktifkan atau menghapus pengguna.
-- Checkbox "Ingat saya" belum berfungsi.
+## 8. Catatan
+- `users.active` (boolean, default true) menandai akun nonaktif.
+- API `me` (login): nama dan role. `admin-action` target user juga menerima `activate`, `deactivate`, `delete`.
+- `login` menerima `remember` (sesi 30 hari).
+- Belum: pengujian Black Box, ganti foto saat edit laporan.

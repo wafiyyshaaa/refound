@@ -11,10 +11,37 @@ function requireLogin(): MongoDB\BSON\ObjectId
 function itemFields(array $input): array
 {
     $data = [];
-    foreach (['name', 'category', 'location', 'date', 'time', 'phone', 'description'] as $key) {
+    foreach (['name', 'category', 'location', 'date', 'time', 'phone', 'description', 'reporterName', 'faculty', 'major', 'semester'] as $key) {
         $data[$key] = trim((string) ($input[$key] ?? ''));
         if ($data[$key] === '') {
             respond(422, ['message' => 'Semua isian wajib diisi.']);
+        }
+    }
+    $date = DateTime::createFromFormat('!Y-m-d', $data['date']);
+    $faculties = [
+        'Tarbiyah' => ['Pendidikan Agama Islam', 'Pendidikan Bahasa Arab', 'Tadris Bahasa Inggris'],
+        'Ushuluddin' => ['Studi Agama-Agama', 'Ilmu Al-Qur’an dan Tafsir', 'Aqidah dan Filsafat Islam'],
+        'Syariah' => ['Hukum Ekonomi Syariah', 'Perbandingan Madzhab'],
+        'Ekonomi dan Bisnis' => ['Ekonomi Islam', 'Manajemen'],
+        'Sains dan Teknologi' => ['Teknik Informatika', 'Teknologi Industri Pertanian', 'Agroteknologi'],
+        'Humaniora' => ['Hubungan Internasional', 'Ilmu Komunikasi'],
+        'Ilmu Kesehatan' => ['Gizi', 'Farmasi'],
+        'Kedokteran' => ['Kedokteran'],
+    ];
+    $errors = [
+        'Fakultas atau prodi tidak sesuai.' => !in_array($data['major'], $faculties[$data['faculty']] ?? [], true),
+        'Nama pelapor, fakultas, dan prodi maksimal 100 karakter.' => max(strlen($data['reporterName']), strlen($data['faculty']), strlen($data['major'])) > 100,
+        'Semester harus angka 1-14.' => !preg_match('/^([1-9]|1[0-4])$/', $data['semester']),
+        'Nama dan lokasi maksimal 100 karakter.' => strlen($data['name']) > 100 || strlen($data['location']) > 100,
+        'Kategori tidak valid.' => !in_array($data['category'], ['Elektronik', 'Tas & Dompet', 'Dokumen & Kartu', 'Alat Tulis & Buku', 'Aksesoris', 'Pakaian', 'Makeup', 'Alat Makan', 'Lainnya'], true),
+        'Tanggal tidak valid atau di masa depan.' => !$date || $date->format('Y-m-d') !== $data['date'] || $data['date'] > date('Y-m-d'),
+        'Jam tidak valid.' => !preg_match('/^([01]\d|2[0-3]):[0-5]\d$/', $data['time']),
+        'Nomor HP harus 9-16 karakter (angka, spasi, atau +).' => !preg_match('/^[0-9+ ]{9,16}$/', $data['phone']),
+        'Deskripsi harus 10-1000 karakter.' => strlen($data['description']) < 10 || strlen($data['description']) > 1000,
+    ];
+    foreach ($errors as $message => $invalid) {
+        if ($invalid) {
+            respond(422, ['message' => $message]);
         }
     }
     return $data;
@@ -85,7 +112,7 @@ function ownFilter(array $input): array
     if (!preg_match('/^[a-f0-9]{24}$/', $id)) {
         respond(422, ['message' => 'ID tidak valid.']);
     }
-    return ['_id' => new MongoDB\BSON\ObjectId($id), 'userId' => $userId];
+    return ['_id' => new MongoDB\BSON\ObjectId($id), 'userId' => $userId, 'deletedAt' => null];
 }
 
 function updateItem($db, array $input): void
@@ -96,8 +123,14 @@ function updateItem($db, array $input): void
     respond($result->getMatchedCount() ? 200 : 404, ['message' => $result->getMatchedCount() ? 'Laporan diperbarui.' : 'Laporan tidak ditemukan.']);
 }
 
+// Soft delete: data tetap di database, hanya diberi tanda deletedAt
 function deleteItem($db, array $input): void
 {
-    $result = $db->items->deleteOne(ownFilter($input));
-    respond($result->getDeletedCount() ? 200 : 404, ['message' => $result->getDeletedCount() ? 'Laporan dihapus.' : 'Laporan tidak ditemukan.']);
+    $filter = ownFilter($input);
+    $deleted = ['$set' => ['deletedAt' => new MongoDB\BSON\UTCDateTime()]];
+    if (!$db->items->updateOne($filter, $deleted)->getMatchedCount()) {
+        respond(404, ['message' => 'Laporan tidak ditemukan.']);
+    }
+    $db->claims->updateMany(['itemId' => $filter['_id']], $deleted);
+    respond(200, ['message' => 'Laporan dihapus.']);
 }

@@ -13,7 +13,7 @@ function register($db, array $input): void
     $email = strtolower(trim((string) ($input['email'] ?? '')));
     $password = (string) ($input['password'] ?? '');
 
-    if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 8) {
+    if ($name === '' || strlen($name) > 100 || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 8) {
         respond(422, ['message' => 'Isi nama, email yang valid, dan password minimal 8 karakter.']);
     }
 
@@ -37,13 +37,26 @@ function login($db, array $input): void
     $email = strtolower(trim((string) ($input['email'] ?? '')));
     $user = $db->users->findOne(['email' => $email]);
 
-    if (!$user || !password_verify((string) ($input['password'] ?? ''), $user['password'])) {
+    if (!$user || isset($user['deletedAt']) || !password_verify((string) ($input['password'] ?? ''), $user['password'])) {
         respond(401, ['message' => 'Email atau password salah.']);
     }
 
+    if (!($user['active'] ?? true)) {
+        respond(403, ['message' => 'Akun kamu dinonaktifkan. Hubungi admin.']);
+    }
+
     session_regenerate_id(true);
+    if (!empty($input['remember'])) {
+        setcookie(session_name(), session_id(), ['expires' => time() + 2592000, 'path' => '/', 'httponly' => true, 'samesite' => 'Lax']);
+    }
     $_SESSION['userId'] = (string) $user['_id'];
     $_SESSION['role'] = $user['role'];
+    respond(200, ['name' => $user['name'], 'role' => $user['role']]);
+}
+
+function me($db): void
+{
+    $user = $db->users->findOne(['_id' => requireLogin()]);
     respond(200, ['name' => $user['name'], 'role' => $user['role']]);
 }
 

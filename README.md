@@ -7,6 +7,9 @@
 - **Pengguna:** register, login, melaporkan barang, mengajukan klaim, melihat riwayat laporan dan klaim.
 - **Admin:** memverifikasi dan menghapus laporan, memproses klaim, mengubah role pengguna.
 
+## API eksternal
+Cuaca kampus di dashboard dari [Open-Meteo](https://open-meteo.com) (tanpa API key).
+
 ## Teknologi
 HTML, Tailwind CSS 4, JavaScript, PHP 8, MongoDB, library `mongodb/mongodb` dan `vlucas/phpdotenv`.
 
