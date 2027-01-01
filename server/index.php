@@ -16,7 +16,7 @@ date_default_timezone_set('Asia/Jakarta');
 $routes = [
     'items' => ['GET'], 'my-items' => ['GET'], 'my-claims' => ['GET'], 'me' => ['GET'], 'admin-data' => ['GET'],
     'register' => ['POST'], 'login' => ['POST'], 'logout' => ['POST'], 'item-create' => ['POST'], 'claim-create' => ['POST'],
-    'item-update' => ['PUT'], 'item-delete' => ['DELETE'], 'admin-action' => ['PATCH', 'DELETE'],
+    'item-update' => ['PUT'], 'item-returned' => ['PATCH'], 'item-delete' => ['DELETE'], 'admin-action' => ['PATCH', 'DELETE'],
 ];
 $method = $_SERVER['REQUEST_METHOD'];
 $action = (string) ($_GET['action'] ?? '');
@@ -57,6 +57,7 @@ try {
         'my-items' => listItems($db, ['userId' => requireLogin(), 'deletedAt' => null], true),
         'item-create' => createItem($db, $input),
         'item-update' => updateItem($db, $input),
+        'item-returned' => returnItem($db, $input),
         'item-delete' => deleteItem($db, $input),
         'claim-create' => createClaim($db, $input),
         'my-claims' => myClaims($db),

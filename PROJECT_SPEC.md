@@ -66,6 +66,8 @@ Penghapusan memakai soft delete (field `deletedAt`).
 | MongoDB mati | pesan kesalahan | belum diuji |
 
 ## 8. Catatan
+- Barang hilang: penemu mengirim keterangan lewat `claim-create`; pemilik menandai kembali lewat `item-returned` (`PATCH`).
+- Barang `Dikembalikan` disembunyikan dari daftar publik.
 - `users.active` (boolean, default true) menandai akun nonaktif.
 - API `me` (login): nama dan role. `admin-action` target user juga menerima `activate`, `deactivate`, `delete`.
 - `login` menerima `remember` (sesi 30 hari).

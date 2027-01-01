@@ -123,6 +123,17 @@ function updateItem($db, array $input): void
     respond($result->getMatchedCount() ? 200 : 404, ['message' => $result->getMatchedCount() ? 'Laporan diperbarui.' : 'Laporan tidak ditemukan.']);
 }
 
+// Pemilik menandai barang hilangnya sudah diterima kembali
+function returnItem($db, array $input): void
+{
+    $filter = ownFilter($input) + ['type' => 'lost', 'status' => 'Tersedia', 'verificationStatus' => 'approved', 'deletedAt' => null];
+    if (!$db->items->updateOne($filter, ['$set' => ['status' => 'Dikembalikan']])->getModifiedCount()) {
+        respond(409, ['message' => 'Laporan ini tidak bisa ditandai dikembalikan.']);
+    }
+    $db->claims->updateMany(['itemId' => $filter['_id'], 'status' => 'pending'], ['$set' => ['status' => 'rejected']]);
+    respond(200, ['message' => 'Barang ditandai sudah diterima.']);
+}
+
 // Soft delete: data tetap di database, hanya diberi tanda deletedAt
 function deleteItem($db, array $input): void
 {

@@ -46,12 +46,17 @@ function adminAction($db, array $input): void
         if (!$claim) {
             respond(409, ['message' => 'Klaim sudah diproses.']);
         }
+        // Barang hilang: disetujui belum berarti kembali, pemilik yang menandai
+        $item = $db->items->findOne(['_id' => $claim['itemId']]);
         if ($value === 'approved') {
-            $r = $db->items->updateOne(['_id' => $claim['itemId'], 'status' => 'Tersedia', 'deletedAt' => null], ['$set' => ['status' => 'Dikembalikan']]);
-            if (!$r->getModifiedCount()) {
+            $available = ['_id' => $claim['itemId'], 'status' => 'Tersedia', 'deletedAt' => null];
+            if (!$db->items->findOne($available)) {
                 respond(409, ['message' => 'Barang sudah tidak tersedia.']);
             }
-            $db->claims->updateMany(['itemId' => $claim['itemId'], '_id' => ['$ne' => $id]], ['$set' => ['status' => 'rejected']]);
+            if ($item['type'] === 'found') {
+                $db->items->updateOne($available, ['$set' => ['status' => 'Dikembalikan']]);
+                $db->claims->updateMany(['itemId' => $claim['itemId'], '_id' => ['$ne' => $id]], ['$set' => ['status' => 'rejected']]);
+            }
         }
         $db->claims->updateOne(['_id' => $id], ['$set' => ['status' => $value, 'adminNote' => trim((string) ($input['note'] ?? ''))]]);
     } elseif ($target === 'user' && in_array($value, ['user', 'admin'], true) && (string) $id !== (string) $me) {
