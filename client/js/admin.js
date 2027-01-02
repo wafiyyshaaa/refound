@@ -19,6 +19,8 @@ function createActionButton(label, value, target, row) {
   const styles = {
     approved: 'bg-green-100 text-green-700 hover:bg-green-200',
     rejected: 'bg-red-100 text-red-700 hover:bg-red-200',
+    activate: 'bg-green-100 text-green-700 hover:bg-green-200',
+    deactivate: 'bg-yellow-100 text-yellow-700 hover:bg-yellow-200',
     delete: 'bg-gray-100 text-gray-700 hover:bg-gray-200',
     admin: 'bg-purple-100 text-purple-700 hover:bg-purple-200',
     user: 'bg-blue-100 text-blue-700 hover:bg-blue-200'
@@ -30,11 +32,13 @@ function createActionButton(label, value, target, row) {
   , label);
 
   button.addEventListener('click', async () => {
-    if (value === 'delete' && !confirm('Yakin ingin menghapus laporan ini?')) {
-      return;
-    }
+    const question = target === 'user'
+      ? (value === 'delete'
+        ? `Hapus akun ${row.email}? Semua laporan dan klaimnya ikut terhapus.`
+        : `${label} untuk ${row.email}?`)
+      : (value === 'delete' ? 'Yakin ingin menghapus laporan ini?' : '');
 
-    if (target === 'user' && !confirm(`Yakin ingin mengubah role menjadi ${value}?`)) {
+    if (question && !confirm(question)) {
       return;
     }
 
@@ -44,7 +48,8 @@ function createActionButton(label, value, target, row) {
       await api('admin-action', {
         target,
         id: row.id,
-        value
+        value,
+        note: button.closest('li').querySelector('input')?.value || ''
       });
 
       await load();
@@ -80,7 +85,7 @@ function renderList(target, rows, describe, actions) {
 
     const description = createElement(
       'p',
-      'text-sm text-gray-700 leading-6',
+      'text-sm text-gray-700 leading-6 whitespace-pre-line',
       describe(row)
     );
 
@@ -90,6 +95,13 @@ function renderList(target, rows, describe, actions) {
       'div',
       'flex flex-wrap gap-2 mt-4'
     );
+
+    if (target === 'claim' && row.status === 'pending') {
+      const note = createElement('input', 'w-full mt-3 rounded-xl border border-gray-200 px-3 py-2 text-sm');
+      note.placeholder = 'Catatan untuk pemohon (opsional)';
+      note.setAttribute('aria-label', 'Catatan admin');
+      card.append(note);
+    }
 
     actions(row).forEach(([label, value]) => {
       actionContainer.append(
@@ -118,7 +130,7 @@ async function load() {
       'item',
       data.items,
       (item) =>
-        `${item.name} (${item.type})\nLokasi: ${item.location}\nDeskripsi: ${item.description}\nVerifikasi: ${item.verification} | Status: ${item.status}`,
+        `${item.name} (${item.type})\nPelapor: ${item.reporter}\nLokasi: ${item.location}\nDeskripsi: ${item.description}\nVerifikasi: ${item.verification} | Status: ${item.status}`,
       (item) => [
         ...(item.verification !== 'approved'
           ? [['Setujui', 'approved']]
@@ -134,7 +146,7 @@ async function load() {
       'claim',
       data.claims,
       (claim) =>
-        `${claim.name}\nPemohon: ${claim.claimant}\nBukti: ${claim.proof}\nStatus: ${claim.status}`,
+        `${claim.name}\nJenis: ${claim.type === 'lost' ? 'Penemuan barang hilang' : 'Klaim barang temuan'}\nPemohon: ${claim.claimant}\nKeterangan: ${claim.proof}\nStatus: ${claim.status}${claim.note ? `\nCatatan: ${claim.note}` : ''}`,
       (claim) =>
         claim.status === 'pending'
           ? [
@@ -148,12 +160,14 @@ async function load() {
       'user',
       data.users,
       (user) =>
-        `${user.name}\nEmail: ${user.email}\nRole: ${user.role}`,
+        `${user.name}\nEmail: ${user.email}\nRole: ${user.role}\nAkun: ${user.active ? 'aktif' : 'nonaktif'}`,
       (user) => [
         [
           user.role === 'admin' ? 'Jadikan User' : 'Jadikan Admin',
           user.role === 'admin' ? 'user' : 'admin'
-        ]
+        ],
+        user.active ? ['Nonaktifkan', 'deactivate'] : ['Aktifkan', 'activate'],
+        ['Hapus', 'delete']
       ]
     );
 

@@ -11,6 +11,15 @@ form.addEventListener('submit', async (event) => {
     return;
   }
 
+  if (action === 'register' && data.password.length < 8) {
+    message.textContent = 'Password minimal 8 karakter.';
+    return;
+  }
+
+  const submit = form.querySelector('[type="submit"], button:not([type])');
+  submit.disabled = true;
+  message.textContent = 'Memproses...';
+
   let result;
   try {
     const response = await fetch(`../../server/index.php?action=${action}`, {
@@ -21,10 +30,12 @@ form.addEventListener('submit', async (event) => {
     result = await response.json();
     if (!response.ok) {
       message.textContent = result.message;
+      submit.disabled = false;
       return;
     }
   } catch {
     message.textContent = 'API tidak bisa dihubungi. Jalankan server PHP, bukan Go Live.';
+    submit.disabled = false;
     return;
   }
 

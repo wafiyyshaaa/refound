@@ -49,13 +49,13 @@
                         Claims
                     </a>
 
-                    <div data-auth class="w-10 h-10 rounded-full bg-purple-100 text-primary flex items-center justify-center font-bold">
+                    <div data-auth id="avatar" class="w-10 h-10 rounded-full bg-purple-100 text-primary flex items-center justify-center font-bold">
                         U
                     </div>
 
                     <div data-auth class="hidden sm:block">
-                        <p class="text-sm font-semibold">User Name</p>
-                        <p class="text-xs text-gray-400">Student</p>
+                        <p id="user-name" class="text-sm font-semibold"></p>
+                        <p id="user-role" class="text-xs text-gray-400"></p>
                     </div>
 
                     <a id="account" href="login.html"
@@ -90,7 +90,7 @@
                 </p>
 
                 <h1 class="text-3xl md:text-4xl font-extrabold mt-2">
-                    Welcome<span data-auth> back, User</span>!
+                    Welcome<span data-auth id="greeting"> back</span>!
                 </h1>
 
                 <p class="text-gray-500 mt-3">
@@ -107,6 +107,8 @@
         </section>
 
 
+        <p id="weather" role="status" class="bg-white rounded-2xl border border-gray-100 p-4 mb-6 text-sm">Memuat cuaca kampus...</p>
+
         <!-- STATISTICS -->
         <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-9">
 
@@ -115,8 +117,8 @@
                     <span class="text-sm text-gray-500">Total Reports</span>
                     <span class="w-10 h-10 bg-purple-100 text-primary rounded-xl flex items-center justify-center">▤</span>
                 </div>
-                <h2 class="text-3xl font-extrabold mt-5">128</h2>
-                <p class="text-xs text-gray-400 mt-2">All reported items</p>
+                <h2 class="text-3xl font-extrabold mt-5" id="stat-total">–</h2>
+                <p class="text-xs text-gray-400 mt-2">Laporan terverifikasi</p>
             </div>
 
             <div class="bg-white rounded-2xl p-5 md:p-6 border border-gray-100 shadow-sm">
@@ -124,7 +126,7 @@
                     <span class="text-sm text-gray-500">Lost Items</span>
                     <span class="w-10 h-10 bg-red-50 text-red-500 rounded-xl flex items-center justify-center">⌕</span>
                 </div>
-                <h2 class="text-3xl font-extrabold mt-5">48</h2>
+                <h2 class="text-3xl font-extrabold mt-5" id="stat-lost">–</h2>
                 <p class="text-xs text-gray-400 mt-2">Items reported lost</p>
             </div>
 
@@ -133,7 +135,7 @@
                     <span class="text-sm text-gray-500">Found Items</span>
                     <span class="w-10 h-10 bg-green-50 text-green-600 rounded-xl flex items-center justify-center">◇</span>
                 </div>
-                <h2 class="text-3xl font-extrabold mt-5">52</h2>
+                <h2 class="text-3xl font-extrabold mt-5" id="stat-found">–</h2>
                 <p class="text-xs text-gray-400 mt-2">Items reported found</p>
             </div>
 
@@ -142,7 +144,7 @@
                     <span class="text-sm text-gray-500">Returned Items</span>
                     <span class="w-10 h-10 bg-yellow-50 text-yellow-600 rounded-xl flex items-center justify-center">✓</span>
                 </div>
-                <h2 class="text-3xl font-extrabold mt-5">28</h2>
+                <h2 class="text-3xl font-extrabold mt-5" id="stat-returned">–</h2>
                 <p class="text-xs text-gray-400 mt-2">Successfully returned</p>
             </div>
 
@@ -203,65 +205,7 @@
             </div>
 
 
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
-
-                <!-- ITEM 1 -->
-                <article class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition">
-                    <div class="h-40 bg-gray-100 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
-                             alt="Black Backpack"
-                             class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-4">
-                        <span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full font-semibold">Found</span>
-                        <h3 class="font-bold mt-3">Black Backpack</h3>
-                        <p class="text-xs text-gray-400 mt-2">Library Area</p>
-                    </div>
-                </article>
-
-                <!-- ITEM 2 -->
-                <article class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition">
-                    <div class="h-40 bg-gray-100 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"
-                             alt="Smartphone"
-                             class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-4">
-                        <span class="text-xs bg-red-100 text-red-600 px-3 py-1 rounded-full font-semibold">Lost</span>
-                        <h3 class="font-bold mt-3">Smartphone</h3>
-                        <p class="text-xs text-gray-400 mt-2">Parking Area</p>
-                    </div>
-                </article>
-
-                <!-- ITEM 3 -->
-                <article class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition">
-                    <div class="h-40 bg-gray-100 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
-                             alt="Headphones"
-                             class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-4">
-                        <span class="text-xs bg-green-100 text-green-700 px-3 py-1 rounded-full font-semibold">Found</span>
-                        <h3 class="font-bold mt-3">Headphones</h3>
-                        <p class="text-xs text-gray-400 mt-2">Campus Hall</p>
-                    </div>
-                </article>
-
-                <!-- ITEM 4 -->
-                <article class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg transition">
-                    <div class="h-40 bg-gray-100 overflow-hidden">
-                        <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=500"
-                             alt="Notebook"
-                             class="w-full h-full object-cover">
-                    </div>
-                    <div class="p-4">
-                        <span class="text-xs bg-red-100 text-red-600 px-3 py-1 rounded-full font-semibold">Lost</span>
-                        <h3 class="font-bold mt-3">Notebook</h3>
-                        <p class="text-xs text-gray-400 mt-2">Classroom 204</p>
-                    </div>
-                </article>
-
-            </div>
+            <div id="recent-items" class="grid grid-cols-2 md:grid-cols-4 gap-5"><p class="col-span-full text-sm text-gray-500">Memuat barang...</p></div>
         </section>
 
 
@@ -296,39 +240,7 @@
                         </tr>
                     </thead>
 
-                    <tbody class="divide-y divide-gray-100">
-
-                        <tr class="hover:bg-gray-50">
-                            <td class="px-6 py-5 font-semibold">Black Backpack</td>
-                            <td class="px-6 py-5 text-gray-500">Bag</td>
-                            <td class="px-6 py-5 text-gray-500">24 Dec 2026</td>
-                            <td class="px-6 py-5 text-gray-500">Library</td>
-                            <td class="px-6 py-5">
-                                <span class="bg-green-100 text-green-700 px-3 py-1.5 rounded-full text-xs font-semibold">Approved</span>
-                            </td>
-                        </tr>
-
-                        <tr class="hover:bg-gray-50">
-                            <td class="px-6 py-5 font-semibold">Smartphone</td>
-                            <td class="px-6 py-5 text-gray-500">Electronics</td>
-                            <td class="px-6 py-5 text-gray-500">23 Dec 2026</td>
-                            <td class="px-6 py-5 text-gray-500">Parking Area</td>
-                            <td class="px-6 py-5">
-                                <span class="bg-yellow-100 text-yellow-700 px-3 py-1.5 rounded-full text-xs font-semibold">Pending</span>
-                            </td>
-                        </tr>
-
-                        <tr class="hover:bg-gray-50">
-                            <td class="px-6 py-5 font-semibold">Notebook</td>
-                            <td class="px-6 py-5 text-gray-500">Stationery</td>
-                            <td class="px-6 py-5 text-gray-500">22 Dec 2026</td>
-                            <td class="px-6 py-5 text-gray-500">Classroom 204</td>
-                            <td class="px-6 py-5">
-                                <span class="bg-red-100 text-red-600 px-3 py-1.5 rounded-full text-xs font-semibold">Rejected</span>
-                            </td>
-                        </tr>
-
-                    </tbody>
+                    <tbody id="my-recent" class="divide-y divide-gray-100"><tr><td colspan="5" class="px-6 py-5 text-gray-500">Memuat laporan...</td></tr></tbody>
 
                 </table>
 
@@ -347,5 +259,7 @@
         </div>
     </footer>
 
+    <script src="../js/dashboard.js"></script>
+    <script src="../js/weather.js"></script>
 </body>
 </html>

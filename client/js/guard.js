@@ -19,13 +19,27 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!loggedIn) document.querySelectorAll('[data-auth]').forEach((el) => el.remove());
 });
 
+const methods = {
+  items: 'GET', 'my-items': 'GET', 'my-claims': 'GET', me: 'GET', 'admin-data': 'GET',
+  'item-update': 'PUT', 'item-returned': 'PATCH', 'item-delete': 'DELETE', 'admin-action': 'PATCH',
+};
+
 async function api(action, data = {}) {
-  const response = await fetch(`../../server/index.php?action=${action}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data),
-  });
-  const result = await response.json();
+  let method = methods[action] || 'POST';
+  if (action === 'admin-action' && data.value === 'delete') method = 'DELETE';
+  const options = { method };
+  if (method !== 'GET') {
+    options.headers = { 'Content-Type': 'application/json' };
+    options.body = JSON.stringify(data);
+  }
+  let response;
+  let result;
+  try {
+    response = await fetch(`../../server/index.php?action=${action}`, options);
+    result = await response.json();
+  } catch {
+    throw new Error('Server tidak bisa dihubungi. Periksa koneksi lalu muat ulang halaman.');
+  }
   if (response.status === 401) {
     localStorage.removeItem('refoundLogin');
     location.href = 'login.html';

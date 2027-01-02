@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -6,3 +7,32 @@
     --color-dark: #241B3D;
     --color-background: #F8F7FC;
 }
+
+/* Tampilan elegan */
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --shadow-soft: 0 1px 2px rgb(36 27 61 / 0.04), 0 12px 32px -18px rgb(36 27 61 / 0.22);
+  --shadow-lift: 0 22px 40px -22px rgb(108 60 233 / 0.4);
+}
+
+body { @apply antialiased }
+h1, h2, h3 { @apply tracking-tight; }
+header.sticky { @apply bg-white/80 backdrop-blur-lg border-primary/10; }
+.bg-white.rounded-2xl, .bg-white.rounded-3xl { @apply border border-primary/10 shadow-soft; }
+#recent-items > a, section.grid > div { @apply transition duration-300 hover:-translate-y-1 hover:shadow-lift; }
+section.bg-dark { @apply bg-linear-to-br from-dark via-dark to-primary shadow-lift; }
+#weather { @apply border-l-4 border-l-secondary; }
+button, a.rounded-xl { @apply transition duration-200 enabled:hover:-translate-y-px hover:brightness-105; }
+a.bg-primary, button.bg-primary { @apply bg-linear-to-br from-primary to-dark; }
+input, select, textarea { @apply transition focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/15; }
+tbody tr { @apply transition-colors hover:bg-primary/5; }
+
+/* Warna tambahan: hanya primary, secondary, dark, background */
+body { @apply bg-linear-to-b from-primary/10 to-background bg-fixed; }
+header.sticky { @apply bg-white/90 border-primary/20; }
+.bg-white.rounded-2xl, .bg-white.rounded-3xl { @apply border-primary/15; }
+section.grid > div { @apply border-t-4 border-t-primary; }
+#weather { @apply bg-secondary/15; }
+thead, thead tr { @apply bg-primary/10; }
+thead th { @apply text-primary; }
+footer { @apply bg-dark border-transparent; }

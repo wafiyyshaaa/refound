@@ -17,10 +17,13 @@ function showDetail(item) {
   $('detailInfo').replaceChildren(...[
     ['Kategori', item.category], ['Lokasi', item.location], ['Tanggal', formatDate(item.date)],
     ['Status', item.status], ['Deskripsi', item.description],
+    ['Dilaporkan oleh', item.reporterName
+      ? `${item.reporterName}, ${item.major} (${item.faculty}), semester ${item.semester}`
+      : 'Belum diisi'],
   ].flatMap(([label, value]) => [element('dt', label, 'font-semibold mt-2'), element('dd', value)]));
   if ($('claim')) {
-    $('claim').href = `claim.html?id=${item.id}&item=${encodeURIComponent(item.name)}`;
-    $('claim').hidden = item.type !== 'found' || item.status !== 'Tersedia';
+    $('claim').href = `claim.html?id=${item.id}&type=${item.type}&item=${encodeURIComponent(item.name)}`;
+    $('claim').hidden = item.status !== 'Tersedia';
   }
   $('detail').showModal();
 }
@@ -40,7 +43,7 @@ function render() {
       element('h2', item.name, 'font-bold mt-2'),
       element('p', `${item.location}, ${formatDate(item.date)}`, 'text-xs text-gray-500 mt-2'));
     if (item.image) {
-      const image = element('img', '', 'w-full h-32 object-cover rounded-xl mb-3');
+      const image = element('img', '', 'w-full h-56 object-contain bg-gray-100 rounded-xl mb-3');
       image.src = item.image;
       image.alt = item.name;
       card.prepend(image);
@@ -51,8 +54,9 @@ function render() {
 }
 
 ['search', ...filters].forEach((id) => $(id).addEventListener('input', render));
+$('count').textContent = 'Memuat barang...';
 api('items').then((items) => {
-  pageItems = items.filter((item) => item.type === document.body.dataset.type);
+  pageItems = items.filter((item) => item.type === document.body.dataset.type && item.status !== 'Dikembalikan');
   filters.forEach((key) => {
     new Set(pageItems.map((item) => item[key])).forEach((value) => $(key).add(new Option(value)));
   });
